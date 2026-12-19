@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Price Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Car Price Prediction</h1>
+        <p>Enter your car details to estimate its selling price.</p>
+
+        <form method="POST">
+            <label>Present Price</label>
+            <input type="number" name="present_price" step="any" min="0" required>
+
+            <label>Kilometres Driven</label>
+            <input type="number" name="driven_kms" min="0" required>
+
+            <label>Fuel Type</label>
+            <select name="fuel_type" required>
+                <option value="Petrol">Petrol</option>
+                <option value="Diesel">Diesel</option>
+                <option value="CNG">CNG</option>
+            </select>
+
+            <label>Selling Type</label>
+            <select name="selling_type" required>
+                <option value="Dealer">Dealer</option>
+                <option value="Individual">Individual</option>
+            </select>
+
+            <label>Transmission</label>
+            <select name="transmission" required>
+                <option value="Manual">Manual</option>
+                <option value="Automatic">Automatic</option>
+            </select>
+
+            <label>Previous Owners</label>
+            <select name="owner" required>
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="3">3</option>
+            </select>
+
+            <label>Car Age (Years)</label>
+            <input type="number" name="car_age" min="0" required>
+
+            <button type="submit">Predict Price</button>
+        </form>
+
+        {% if prediction is not none %}
+            <div class="result">
+                <h2>Estimated Selling Price</h2>
+                <h1>{{ prediction }}</h1>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
