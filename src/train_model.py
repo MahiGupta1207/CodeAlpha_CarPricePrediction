@@ -1,3 +1,4 @@
+import os
 import joblib
 from sklearn.pipeline import Pipeline
 from sklearn.linear_model import LinearRegression
@@ -35,6 +36,7 @@ for name, model in models.items():
         best_score = r2
         best_model = pipeline
         best_name = name
+os.makedirs("models", exist_ok=True)
 joblib.dump(best_model, "models/car_price_model.pkl")
 print("\nBest Model:", best_name)
 print("Best R2 Score:", round(best_score, 3))
